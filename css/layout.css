@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Layout: page shell, side navigation, content columns and footer
+
+   Breakpoints
+     56.3em  (~900px)   phone/tablet top bar  ->  desktop side navigation
+     64em    (1024px)   profile moves into its own right-hand column
+     85.4em  (~1366px)  wider text column
+     100em   (1600px)   large screens
+   ========================================================================== */
+
+:root {
+  --top-bar-height: 52px; /* menu bar on phones and tablets */
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-page);
+}
+
+/* --- Navigation ---------------------------------------------------------- */
+
+.site-nav {
+  display: flex;
+  background-color: var(--color-panel);
+}
+
+.site-nav__logo {
+  flex-shrink: 0;
+  background-image: url("../image/surreal.jpg");
+  transition: opacity 0.3s;
+}
+
+.site-nav__logo:active {
+  opacity: 0.5;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-link,
+.nav-sublink {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--color-ink);
+  font-weight: 520;
+}
+
+.nav-link__arrow {
+  font-size: 25px;
+}
+
+.nav-link .fas,
+.nav-extra .fas {
+  font-size: 24px;
+}
+
+.nav-link .fa-user-graduate,
+.nav-link .fa-laptop-code {
+  font-size: 20px;
+}
+
+.nav-sublist {
+  margin-top: 8px;
+}
+
+.nav-sublink {
+  line-height: 1.56em;
+}
+
+/* Phones and tablets: a slim top bar with a menu button. Tapping it slides
+   in the same panel as on desktop (artwork strip + menu) from the left. */
+.top-bar {
+  display: none;
+}
+
+@media (max-width: 56.29em) {
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 32;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--top-bar-height);
+    padding: 0 6px;
+    border-bottom: 1px solid var(--color-ink);
+    background-color: var(--color-panel);
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nav-toggle__bars,
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 0.25s, background-color 0.25s;
+  }
+
+  .nav-toggle__bars {
+    position: relative;
+  }
+
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle__bars::before {
+    top: -7px;
+  }
+
+  .nav-toggle__bars::after {
+    top: 7px;
+  }
+
+  /* Panel open: the three bars turn into a cross */
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+    background-color: transparent;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--top-bar-height);
+    bottom: 0;
+    left: 0;
+    z-index: 31;
+    width: min(322px, 100vw - 40px);
+    border-right: 1px solid var(--color-ink);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, visibility 0s 0.25s;
+  }
+
+  .site-nav.is-open {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform 0.25s ease;
+  }
+
+  /* Same proportions as the desktop panel */
+  .site-nav__logo {
+    width: 116px;
+    border-right: 1px solid var(--color-ink);
+    background-position: center bottom;
+    background-repeat: repeat-y;
+    background-size: 110px auto;
+  }
+
+  .site-nav__menu {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px 0 32px;
+    overflow-y: auto;
+  }
+
+  .nav-list {
+    padding: 1.33rem 0;
+  }
+
+  .nav-link {
+    font-size: 1.33333rem;
+    line-height: 1.33em;
+  }
+
+  .nav-sublist {
+    margin-bottom: 16px;
+  }
+
+  .nav-extra {
+    margin-top: 1.33rem;
+  }
+}
+
+@media (max-width: 22.49em) {
+  /* Very small phones: slimmer strip so the menu still fits */
+  .site-nav__logo {
+    width: 84px;
+    background-size: 100% auto;
+  }
+
+  .site-nav__menu {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 56.29em) and (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .site-nav.is-open {
+    transition: none;
+  }
+}
+
+/* Desktop: full-height side navigation with the artwork strip */
+@media (min-width: 56.3em) {
+  .page {
+    flex-direction: row;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 31;
+    width: 300px;
+    height: calc(100vh - 64px);
+    margin: 32px 0;
+    border-right: 1px solid var(--color-ink);
+  }
+
+  .site-nav__logo {
+    width: 107px;
+    border-right: 1px solid var(--color-ink);
+    background-position: center bottom;
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+  }
+
+  .site-nav__menu {
+    width: 100%;
+    padding: 0 32px;
+  }
+
+  .nav-list {
+    padding-top: 1.33rem;
+  }
+
+  .nav-link {
+    font-size: 1.33333rem;
+    line-height: 1.33em;
+  }
+
+  .nav-sublist {
+    margin-bottom: 16px;
+  }
+
+  .nav-extra {
+    margin-top: 1.33rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .site-nav {
+    width: 322px;
+  }
+
+  .site-nav__logo {
+    width: 116px;
+    background-size: 110px auto;
+  }
+}
+
+@media (min-width: 100em) {
+  .site-nav {
+    width: 395px;
+  }
+
+  .site-nav__logo {
+    width: 132px;
+    background-size: 100% auto;
+  }
+
+  .site-nav__menu {
+    padding: 0 40px;
+  }
+
+  .nav-link {
+    font-size: 1.77778rem;
+    line-height: 1.25em;
+  }
+}
+
+/* --- Content area -------------------------------------------------------- */
+
+.page__content {
+  width: 100%;
+  padding-top: var(--top-bar-height);
+}
+
+.page__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 16px;
+}
+
+.content {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+}
+
+/* Each menu entry has one .view block; only the chosen one is shown.
+   The wrapper itself makes no box, so its parts line up in the columns. */
+.view {
+  display: contents;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* On one column the profile sits between the page title and the text... */
+.page-header {
+  order: 1;
+}
+
+.section-title {
+  order: 2;
+}
+
+.profile {
+  order: 3;
+}
+
+.page-body {
+  order: 4;
+}
+
+/* ...except on phones, where every view but home shows its own content first */
+@media (max-width: 56.29em) {
+  .content:not([data-view="home"]) .profile {
+    order: 5;
+  }
+}
+
+@media (min-width: 37.5em) {
+  .page__inner {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 56.3em) {
+  .page__content {
+    width: calc(100% - 300px);
+    min-height: calc(100vh - 64px);
+    margin: 32px 0 32px 300px;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .page__content {
+    width: calc(100% - 322px);
+    margin-left: 322px;
+  }
+
+  /* Two columns: text on the left, profile on the right */
+  .content {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .page-header,
+  .section-title,
+  .page-body {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .page-header {
+    grid-row: 1;
+  }
+
+  .section-title {
+    grid-row: 2;
+  }
+
+  .page-body {
+    grid-row: 3;
+  }
+
+  .profile {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 85.4em) {
+  .content {
+    grid-template-columns: 64% 36%;
+  }
+}
+
+@media (min-width: 100em) {
+  .page__content {
+    width: calc(100% - 395px);
+    margin-left: 395px;
+  }
+
+  .page__inner {
+    padding: 0 40px;
+  }
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.site-footer {
+  padding: 16px 0 32px;
+  border-top: 1px solid var(--color-ink);
+}
+
+.site-footer__text {
+  margin: 0 32px 8px 0;
+  color: var(--color-ink);
+  font-size: 0.66667rem;
+  line-height: 1.33em;
+}
+
+@media (min-width: 56.3em) {
+  .site-footer {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .site-footer {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .site-footer__text {
+    margin-bottom: 0;
+  }
+}
