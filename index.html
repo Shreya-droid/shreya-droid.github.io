@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shreya Sharma</title>
+  <link rel="icon" type="image/png" href="image/women-who-code.png">
+
+  <!-- Icon fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+
+  <!-- Site styles (raise the ?v= number after editing a file so browsers fetch the new copy) -->
+  <link rel="stylesheet" href="css/base.css?v=5">
+  <link rel="stylesheet" href="css/layout.css?v=5">
+  <link rel="stylesheet" href="css/components.css?v=5">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Phones and tablets only: bar with the button that opens the navigation panel -->
+    <div class="top-bar">
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars"></span>
+      </button>
+    </div>
+
+    <!-- Navigation panel: artwork strip + menu (always visible on desktop, slides in on phones) -->
+    <header class="site-nav" id="site-nav">
+      <a class="site-nav__logo" href="#home" aria-label="Home"></a>
+
+      <nav class="site-nav__menu">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="#home"><span class="u-underline">Research</span>&nbsp;<span class="nav-link__arrow">&#8594;</span></a>
+            <ul class="nav-sublist">
+              <li><a class="nav-sublink" href="#home">Research areas</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="nav-link" href="#education"><span class="u-underline">Education</span>&nbsp;<i class="fas fa-user-graduate"></i></a>
+          </li>
+          <li>
+            <a class="nav-link" href="#experience"><span class="u-underline">Experience</span>&nbsp;<i class="fas fa-laptop-code"></i></a>
+          </li>
+          <li>
+            <a class="nav-link" href="pdf/ResearchProjects_SharmaShreya.pdf"><span class="u-underline">Projects</span>&nbsp;<i class="fas fa-clone"></i></a>
+          </li>
+          <li>
+            <a class="nav-link" href="#publications"><span class="u-underline">Publications</span>&nbsp;<i class="fas fa-book-open"></i></a>
+          </li>
+          <li>
+            <a class="nav-link" href="#achievements"><span class="u-underline">Achievements</span><i class="fas fa-award"></i></a>
+          </li>
+          <li class="nav-extra">
+            <a href="#muse"><em class="u-underline">Philosopher's Stone </em><i class="fas fa-magic"></i></a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="page__content">
+      <div class="page__inner">
+        <main class="content" data-view="home">
+
+          <header class="page-header">
+            <h2 class="page-header__title">
+              Shreya Sharma
+              <a class="cv-link" href="pdf/SharmaShreya_CV.pdf" aria-label="Curriculum vitae (PDF)"><i class="material-icons">attachment</i></a>
+            </h2>
+            <div class="socials">
+              <a class="social social--orcid" href="https://orcid.org/0009-0006-5509-2573">
+                <div class="social__tooltip">ORCID</div>
+                <i class="fas fa-id-card"></i>
+              </a>
+              <a class="social social--twitter" href="https://twitter.com/bio_sharma">
+                <div class="social__tooltip">Twitter</div>
+                <i class="fas fa-times-circle"></i>
+              </a>
+              <a class="social social--instagram" href="https://www.instagram.com/memoirs_shreya/">
+                <div class="social__tooltip">Instagram</div>
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a class="social social--github" href="https://github.com/Shreya-droid">
+                <div class="social__tooltip">Github</div>
+                <i class="fab fa-github"></i>
+              </a>
+              <a class="social social--youtube" href="https://www.youtube.com/channel/UCqxZVKylVHbMeKlCpdR7ing">
+                <div class="social__tooltip">Youtube</div>
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </header>
+
+          <!-- One block per menu entry; js/router.js shows the one named in the address (#education, ...) -->
+          <div class="view" id="home" data-title="Shreya Sharma">
+            <section class="page-body">
+              <h3 class="page-body__heading">Computational Biology | Bioinformatics | Machine Learning</h3>
+              <div class="prose">
+                <p class="text-justify">
+                  As a Ph.D. candidate specializing in computational biology and machine learning, my research centers around the fascinating realm of protein-DNA interactions. In essence, I aim to comprehend how these molecular partnerships function, leveraging knowledge from various science domains, bringing together insights from different disciplines. I am driven by a deep sense of motivation and unwavering determination to unravel the mysteries of our natural world.
+                  <br><br><br>
+                  As I embark on this scholarly journey, I am eager to forge meaningful connections with like-minded individuals and organizations. I wholeheartedly embrace the opportunity to collaborate on diverse projects, where the fusion of intellect, passion, and creativity can propel us towards groundbreaking advancements in the fascinating realms of computational biology and bioinformatics. Together, let us venture into uncharted territories, unraveling the mysteries of life and enriching our understanding of the world we inhabit.
+                  <br><br>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="view" id="education" data-title="Education – Shreya Sharma" hidden>
+            <h3 class="section-title">
+              <span class="section-title__text">Education </span>&nbsp;<i class="fas fa-user-graduate"></i>
+            </h3>
+            <section class="page-body">
+              <div class="prose">
+                <p>
+                  ◆ <i>2023-Present: PhD in Computational Biology</i>
+                  <a href="https://www.iitr.ac.in/"><img class="institution-logo" src="image/university_logo4.png" alt="IIT Roorkee"></a>
+                </p>
+                <p>
+                  ◆ <i>2021-2023: MTech in Biosciences And Bioengineering</i>
+                  <a href="https://www.iitj.ac.in/"><img class="institution-logo" src="image/university_logo1.png" alt="IIT Jodhpur"></a>
+                </p>
+                <p>
+                  ◆ <i>2016-2018: M.Sc. in Bioinformatics</i>
+                  <a href="https://www.bhu.ac.in/Site/Home/1_2_16_Main-Site"><img class="institution-logo institution-logo--bhu" src="image/university_logo2.png" alt="Banaras Hindu University"></a>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="view" id="experience" data-title="Experience – Shreya Sharma" hidden>
+            <h3 class="section-title">
+              <span class="section-title__text">Experience </span>&nbsp;<i class="fas fa-laptop-code"></i>
+            </h3>
+            <section class="page-body">
+              <div class="prose">
+                <p>
+                  ◆ January, 2023 - May, 2023 : <span class="u-underline">Teaching Assistant</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  <a href="https://www.iitj.ac.in/"><img class="institution-logo" src="image/university_logo1.png" alt="IIT Jodhpur"></a><br>
+                  <i>Indian Institute of Technology Jodhpur (IIT-J), Rajasthan, India.</i>
+                </p>
+                <p>
+                  ◆ September, 2020 - August, 2021 : <span class="u-underline">Project Assistant</span>&nbsp;&nbsp;&nbsp;
+                  <a href="https://www.iisertvm.ac.in/"><img class="institution-logo institution-logo--iiser" src="image/experience1.png" alt="IISER Thiruvananthapuram"></a><br>
+                  <i>Indian Institute of Science Education and Research(IISER), Thiruvananthapuram, Kerala, India.</i>
+                </p>
+                <p>
+                  ◆ September, 2018 - April, 2019 : <span class="u-underline">Research Trainee</span>&nbsp;&nbsp;&nbsp;
+                  <a href="http://www.nii.res.in/"><img class="institution-logo" src="image/experience2.png" alt="National Institute of Immunology"></a><br>
+                  <i>National Institute of Immunology(NII), New Delhi, India.</i>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="view" id="publications" data-title="Publications – Shreya Sharma" hidden>
+            <h3 class="section-title">
+              <span class="section-title__text">Publications </span>&nbsp;<i class="fas fa-book-open"></i>
+            </h3>
+            <section class="page-body">
+              <div class="prose">
+                <p>
+                  ◆&nbsp;<u><b>Strategic design of a multi-tier database for class A β-lactamase BlaC variants of M. tuberculosis: advancing the fight against antibacterial resistance.</b></u><br>
+                  <i>K. C. Ananth Kumar; Adwaita Nair; <u>Shreya Sharma</u> ; Deepika Singh; Shivam Yadav; Devesh Bhimsaria; Sebanti Gupta; Saugata Hazra (2025). <b> The Journal of Antibiotics. </b> DOI: <a href="https://doi.org/10.1038/s41429-025-00862-3" target="_blank" rel="noopener">10.1038/s41429-025-00862-3</a></i>.
+                </p>
+                <p>
+                  ◆&nbsp;<u><b>Origin, evolution, and maintenance of gene-strand bias in bacteria.</b></u><br>
+                  <i>Malhar Atre, Bharat Joshi, Jebin Babu, Shabduli Sawant, <u>Shreya Sharma</u>, T Sabari Sankar (2024). <b> Nucleic Acids Research. </b> DOI: <a href="https://doi.org/10.1093/nar/gkae155" target="_blank" rel="noopener">10.1093/nar/gkae155</a></i>.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="view" id="achievements" data-title="Achievements – Shreya Sharma" hidden>
+            <h3 class="section-title">
+              <span class="section-title__text">Achievements </span>&nbsp;<i class="fas fa-award"></i>
+            </h3>
+            <section class="page-body">
+              <div class="prose">
+                <p>
+                  <i class="u-underline">Academic Achievements</i><br><br>
+                  ◆ Institute Ph.D. fellowship 2023-present at <i>IIT Roorkee</i> funded by Ministry of Education (MoE), Government of India. <br>
+                  ◆ Institute MTech. fellowship 2021-2023 at <i>IIT Jodhpur</i> funded by Ministry of Education (MoE), Government of India. <br>
+                  ◆ Qualified GATE (Biotechnology) in 2021.<br>
+                  <i>The Graduate Aptitude Test Engineering (GATE) is an examination conducted in India that primarily tests the comprehensive understanding of various undergraduate subjects in engineering and science.</i><br>
+                  ◆ Qualified IIT-JAM (Life Sciences) in 2016.<br>
+                  <i>IIT JAM is a national-level entrance test conducted in India for admission in MSc.</i><br>
+                  ◆ Qualified JNVST examination in 2005.<br>
+                  <i>Jawahar Navodaya Vidyalayas (JNVs) is a system of central schools for talented students predominantly from rural areas in India. They are run by Navodaya Vidyalaya Samiti, New Delhi, an autonomous organization under the Department of School Education and Literacy, Ministry of Education (MoE), Government of India.</i><br><br>
+                  <i class="u-underline">Extracurricular Achievements</i><br><br>
+                  ◆ Obtained NCC (National Cadet Corps) ‘B’ and ‘C’ certificate by Ministry of Defense, Govt of India.<br>
+                  ◆ Twice selected for National Basketball Championship affiliated to School Games Federation of India (SGFI), India.<br>
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <div class="view" id="muse" data-title="Philosopher's Stone – Shreya Sharma" hidden>
+            <h3 class="section-title">
+              <span class="section-title__text">Philosopher's Stone </span>&nbsp;<i class="fas fa-magic"></i>
+            </h3>
+            <section class="page-body">
+              <div class="prose">
+                <p class="text-justify">
+                  ◆ <u>Quotes</u>: <a href="https://cbradio.medium.com/10-captain-kirk-quotes-that-will-change-the-way-you-think-about-humanity-b1ba81039ab0"><i>The greatest Star Trek quotes of all time</i>
+                  &nbsp;&nbsp;<img class="quote-photo" src="image/spock.png" alt="Spock giving the Vulcan salute">
+                  </a><br>
+                  ◆ <u>Books</u>: &nbsp;&nbsp;<br><br>
+                </p>
+                <div class="book-row">
+                  <img src="image/tipping.png" alt="The Tipping Point by Malcolm Gladwell">
+                  <img src="image/HH.png" alt="Siddhartha by Hermann Hesse">
+                  <img src="image/life.png" alt="What is Life? by Erwin Schrödinger">
+                  <img src="image/kiteRunner.png" alt="The Kite Runner by Khaled Hosseini">
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="profile">
+            <figure class="profile__photo">
+              <img src="image/Photograph.jpg" alt="Shreya Sharma">
+            </figure>
+            <div class="profile__details">
+              <p>
+                <strong>Shreya Sharma, PhD Student</strong><br>
+                Indian Institute of Technology Roorkee (IITR)
+              </p>
+              <hr>
+              <p>
+                <strong>Contact</strong><br>
+                <a href="mailto:shreyashiisharma@gmail.com">shreya_s@bt.iitr.ac.in</a>
+              </p>
+              <p>
+                Genetics and Bioinformatics Lab<br>
+                Department of Biosciences and Bioengineering (BSBE)<br>
+                IIT Roorkee, Uttarakhand, India
+              </p>
+              <hr>
+              <p>
+                <strong>Website</strong><br>
+                <a href="#home">Shreya Sharma</a>
+              </p>
+              <hr>
+              <p>
+                <strong>Publications</strong>
+              </p>
+            </div>
+          </aside>
+
+        </main>
+
+        <footer class="site-footer">
+          <p class="site-footer__text">©2021 Shreya Sharma. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/main.js?v=5"></script>
+  <script src="js/router.js?v=5"></script>
+</body>
+</html>
