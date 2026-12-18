@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Base: reset, typography and small helpers shared by every page
+   ========================================================================== */
+
+/* Site colours, defined once and reused in every stylesheet */
+:root {
+  --color-page: #f37d7d;  /* salmon page background */
+  --color-panel: #fff;    /* navigation panel */
+  --color-ink: #000;      /* text, rules and borders */
+}
+
+html {
+  box-sizing: border-box;
+  min-height: 100%;
+  overflow-y: scroll;
+  background-color: #fff;
+  font-family: "Larsseit", "sans-serif";
+  font-size: 1.125em;
+  line-height: 1.77778;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+::before,
+::after {
+  box-sizing: inherit;
+}
+
+* {
+  font-family: "Larsseit", "sans-serif";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.33em;
+}
+
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h2,
+h3 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  background-color: transparent;
+  text-decoration: none;
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  border-style: none;
+  font-style: italic;
+  vertical-align: middle;
+}
+
+hr {
+  box-sizing: content-box;
+  height: 0;
+  margin: 0 0 16px;
+  overflow: visible;
+  border: none;
+  border-top: 1px solid var(--color-ink);
+}
+
+.u-underline {
+  text-decoration: underline;
+}

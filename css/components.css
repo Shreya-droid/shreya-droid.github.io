@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Components: page header, social icons, profile card and page content
+   ========================================================================== */
+
+/* --- Page header (name, CV link, social icons) --------------------------- */
+
+.page-header {
+  max-width: 60ch;
+  margin: 24px 0 32px;
+}
+
+.page-header__title {
+  color: var(--color-ink);
+  font-size: 1.77778rem;
+  font-weight: 520;
+  line-height: 1.25em;
+}
+
+.cv-link {
+  color: var(--color-ink);
+}
+
+.cv-link .material-icons {
+  font-size: 36px;
+}
+
+@media (min-width: 56.3em) {
+  .page-header {
+    margin: 0 0 64px;
+  }
+
+  .page-header__title {
+    font-size: 2.22222rem;
+    line-height: 1.2em;
+  }
+}
+
+@media (min-width: 64em) {
+  .page-header {
+    margin-bottom: 72px;
+  }
+}
+
+@media (min-width: 100em) {
+  .page-header {
+    margin-bottom: 144px;
+  }
+}
+
+/* --- Social icons with hover tooltips ------------------------------------ */
+
+.social {
+  position: relative;
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  margin: 10px;
+  border-radius: 50%;
+  background-color: #f07d7d;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  color: #333;
+  font-size: 22px;
+  line-height: 50px;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social__tooltip {
+  position: absolute;
+  top: 0;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social__tooltip::before {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.social:hover .social__tooltip {
+  top: -45px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.social:hover .social__tooltip,
+.social:hover i {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.social--orcid:hover,
+.social--orcid:hover .social__tooltip,
+.social--orcid:hover .social__tooltip::before {
+  background-color: #8bc34a;
+  color: #fff;
+}
+
+.social--twitter:hover,
+.social--twitter:hover .social__tooltip,
+.social--twitter:hover .social__tooltip::before,
+.social--github:hover,
+.social--github:hover .social__tooltip,
+.social--github:hover .social__tooltip::before {
+  background-color: #333;
+  color: #fff;
+}
+
+.social--instagram:hover,
+.social--instagram:hover .social__tooltip,
+.social--instagram:hover .social__tooltip::before {
+  background-color: #e1306c;
+  color: #fff;
+}
+
+.social--youtube:hover,
+.social--youtube:hover .social__tooltip,
+.social--youtube:hover .social__tooltip::before {
+  background-color: #de463b;
+  color: #fff;
+}
+
+@media (max-width: 56.29em) {
+  /* Line the first icon up with the text above it */
+  .socials {
+    margin-left: -10px;
+  }
+
+  /* Tooltips need a mouse pointer; on touch screens they only add width */
+  .social__tooltip {
+    display: none;
+  }
+}
+
+/* --- Section title on inner pages (Education, Experience, ...) ----------- */
+
+.section-title__text {
+  font-size: x-large;
+  font-style: italic;
+}
+
+.section-title .fas {
+  font-size: 24px;
+}
+
+/* --- Profile card (photo and contact details) ---------------------------- */
+
+.profile {
+  margin-bottom: 64px;
+}
+
+.profile__photo {
+  margin-bottom: 32px;
+}
+
+.profile__photo img {
+  min-height: 224px;
+  object-fit: cover;
+}
+
+.profile__details {
+  word-break: break-word;
+}
+
+.profile__details p + p {
+  margin-top: 1em;
+}
+
+.profile__details strong {
+  font-weight: 550;
+}
+
+.profile__details a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  transition: opacity 0.3s;
+}
+
+.profile__details a:focus,
+.profile__details a:hover {
+  opacity: 0.5;
+}
+
+@media (max-width: 56.29em) {
+  /* Keep the portrait modest, as it is beside the text on desktop */
+  .profile__photo {
+    max-width: 200px;
+  }
+
+  /* Views other than home: the card follows the content, so set it apart with a rule */
+  .content:not([data-view="home"]) .profile {
+    margin-bottom: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-ink);
+  }
+}
+
+@media (min-width: 64em) {
+  .profile {
+    margin: 0 0 0 32px;
+    padding-left: 32px;
+    border-left: 1px solid var(--color-ink);
+  }
+}
+
+@media (min-width: 85.4em) {
+  .profile {
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 100em) {
+  .profile {
+    margin-left: 40px;
+    padding-left: 40px;
+  }
+}
+
+/* --- Page content -------------------------------------------------------- */
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-ink);
+  word-break: break-word;
+}
+
+.page-body__heading {
+  margin-bottom: 24px;
+  font-size: 1.16667rem;
+  font-weight: 520;
+  line-height: 1.33em;
+}
+
+.prose {
+  max-width: 72ch;
+  margin: 1rem 0 32px;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+@media (max-width: 37.49em) {
+  /* Justified text leaves wide gaps on narrow screens */
+  .text-justify {
+    text-align: left;
+  }
+}
+
+@media (min-width: 56.3em) {
+  .page-body__heading {
+    font-size: 1.33333rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .prose {
+    margin-bottom: 48px;
+  }
+}
+
+/* Institution logos next to education and experience entries */
+.institution-logo {
+  width: 62px;
+  height: 62px;
+}
+
+.institution-logo--iiser {
+  width: 82px;
+}
+
+.institution-logo--bhu {
+  width: 162px;
+}
+
+/* Philosopher's Stone page */
+.quote-photo {
+  width: 22%;
+  height: 30%;
+  object-fit: cover;
+}
+
+.book-row {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 1.33rem;
+}
+
+.book-row img {
+  flex: 1;
+  width: 20%;
+  height: 20%;
+  object-fit: cover;
+}
+
+@media (max-width: 37.49em) {
+  .quote-photo {
+    width: 40%;
+  }
+
+  /* Two books per row on phones */
+  .book-row {
+    flex-wrap: wrap;
+  }
+
+  .book-row img {
+    flex: 1 1 40%;
+  }
+}
